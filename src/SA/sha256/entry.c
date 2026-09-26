@@ -1,11 +1,9 @@
-
-
-
 #include <windows.h>
 #include <stdio.h>
 #include "beacon.h"
 #include "bofdefs.h"
 #include "base.c"
+
 BOOL SHAFile(LPCSTR lpszFile) {
     HCRYPTPROV	hProv;
     HCRYPTHASH	hHash;
@@ -49,8 +47,8 @@ BOOL SHAFile(LPCSTR lpszFile) {
         }
         BeaconPrintf(CALLBACK_OUTPUT, "SHA-256 Hash for %s: %s", lpszFile, hash);
     }
-    ADVAPI32$CryptReleaseContext(hProv, 0);
     ADVAPI32$CryptDestroyHash(hHash);
+    ADVAPI32$CryptReleaseContext(hProv, 0);
     KERNEL32$CloseHandle(hFile);
     return(TRUE);
 }
